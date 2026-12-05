@@ -2070,3 +2070,57 @@ body.is-touch #btn-fullscreen { display: inline-block; }
 
 
 
+
+/* ======================================================================
+   LAYOUT FIXES: hidden renderer switch, clean fight HUD, phone select screen
+   ====================================================================== */
+/* 3D isn't ready yet: hide the 2D/3D switch entirely (renderer stays 2D). */
+.mode-switch { display: none !important; }
+
+/* During a fight the floating top bar would sit on the HUD, so hide it.
+   Sound / fullscreen live next to PAUSE in the HUD instead. */
+body.in-fight .top-utility { display: none; }
+.hud-mini-btns .hud-icon-btn { padding: 2px 7px; font-size: 12px; line-height: 1.2; }
+#btn-fullscreen-hud { display: none; }
+body.is-touch:not(.no-fullscreen) #btn-fullscreen-hud { display: inline-block; }
+body.no-fullscreen #btn-fullscreen { display: none; }
+.hud-ping { margin-top: 3px; font-size: 10px; font-weight: 800; color: #4ade80; letter-spacing: 0.04em; }
+
+/* Phone (portrait or narrow): the select screen scrolls instead of squeezing
+   both fighter cards into the leftover height, which made them overlap. */
+@media (max-width: 900px), (max-height: 520px) {
+  #screen-select { justify-content: flex-start; }
+  .select-grid { flex: none; }
+  .fighter-panel { flex: none; gap: 10px; }
+  .select-footer { margin-top: auto; }
+  /* the old right padding reserved room for the (now hidden) renderer switch */
+  .select-footer { padding-right: 12px !important; gap: 10px; }
+  .select-footer .btn-secondary { flex: none; }
+  .select-footer .btn-primary { flex: 1; max-width: 420px; margin-left: auto; }
+}
+@media (max-width: 900px) and (min-height: 521px) {
+  .vs-pillar { flex-direction: row; justify-content: center; gap: 14px; padding: 2px 0; }
+}
+.hud-round { white-space: nowrap; }
+
+/* Phone landscape: keep the centre box short so it doesn't cover the boxers' heads. */
+@media (max-height: 520px) {
+  .hud-center { display: flex; align-items: center; gap: 10px; padding: 3px 10px; }
+  .hud-center .hud-mini-btns { margin-top: 0; }
+  body.is-touch .hud-mini-btns button { min-height: 34px; padding: 4px 10px; }
+}
+/* Let fighter panels shrink instead of pushing the blue corner off-screen. */
+.fighter-panel { min-width: 0; }
+.roster-strip { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.rc-name, .rc-style { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (max-height: 520px) and (orientation: landscape) {
+  .select-grid { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
+  .corner-tag { font-size: 9px; padding: 2px 6px; }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  .fighter-panel { padding: 10px 10px; }
+  .roster-strip { gap: 5px; }
+  .roster-card { padding: 4px 2px; }
+  .rc-name { font-size: 11px; }
+  .rc-style { display: none; }
+}

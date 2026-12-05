@@ -1110,6 +1110,12 @@
       } else {
         pingBadge.style.display = 'none';
       }
+      // During a fight the top bar is hidden, so mirror the ping into the HUD.
+      var hudPing = $('hud-ping');
+      if (hudPing) {
+        hudPing.style.display = pingBadge.style.display === 'none' ? 'none' : 'block';
+        hudPing.textContent = pingBadge.textContent;
+      }
     }
 
     if (!app.simState || !app.renderer) return;
@@ -1801,21 +1807,21 @@
       Input.reset();
       setTimeout(function () { if (app.renderer) app.renderer.resize(); }, 250);
     });
-    var fsBtn = $('btn-fullscreen');
-    if (fsBtn) {
-      fsBtn.addEventListener('click', function () {
-        var el = document.documentElement;
-        if (document.fullscreenElement) {
-          if (document.exitFullscreen) document.exitFullscreen();
-        } else if (el.requestFullscreen) {
-          el.requestFullscreen().then(function () {
-            if (screen.orientation && screen.orientation.lock) screen.orientation.lock('landscape').catch(function () {});
-          }).catch(function () {});
-        } else {
-          fsBtn.style.display = 'none';
-        }
-      });
+    function toggleFullscreen() {
+      var el = document.documentElement;
+      if (document.fullscreenElement) {
+        if (document.exitFullscreen) document.exitFullscreen();
+      } else if (el.requestFullscreen) {
+        el.requestFullscreen().then(function () {
+          if (screen.orientation && screen.orientation.lock) screen.orientation.lock('landscape').catch(function () {});
+        }).catch(function () {});
+      }
     }
+    if (!document.documentElement.requestFullscreen) document.body.classList.add('no-fullscreen');
+    ['btn-fullscreen', 'btn-fullscreen-hud'].forEach(function (id) {
+      var b = $(id);
+      if (b) b.addEventListener('click', toggleFullscreen);
+    });
 
     sync3DButtonAvailability();
     switchRenderer('2d');
@@ -1837,12 +1843,15 @@
       if (g.Renderer3D) switchRenderer('3d');
     });
 
-    $('btn-sound').addEventListener('click', function () {
+    function toggleSound() {
       Audio.init();
       var next = !Audio.isMuted();
       Audio.setMuted(next);
       $('btn-sound').textContent = next ? '🔇 MUTE' : '🔊 SFX';
-    });
+      $('btn-sound-hud').textContent = next ? '🔇' : '🔊';
+    }
+    $('btn-sound').addEventListener('click', toggleSound);
+    $('btn-sound-hud').addEventListener('click', toggleSound);
 
     $('btn-enter').addEventListener('click', function () {
       Audio.init();
