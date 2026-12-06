@@ -1,0 +1,3 @@
+# Local Cloudflare dev cache
+.wrangler/
+node_modules/
