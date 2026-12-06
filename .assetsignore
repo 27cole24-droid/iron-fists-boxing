@@ -1,0 +1,11 @@
+# Files that exist for building/deploying only: never serve them publicly.
+.git
+.github
+node_modules
+worker
+functions
+netlify
+netlify.toml
+wrangler.jsonc
+.assetsignore
+.wrangler

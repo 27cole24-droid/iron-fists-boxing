@@ -1,0 +1,12 @@
+// Cloudflare Workers config for Iron Fists Boxing.
+// Serves the game files as static assets and runs the online relay at /api/relay.
+{
+  "name": "iron-fists-boxing",
+  "main": "worker/index.js",
+  "compatibility_date": "2025-09-01",
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    "not_found_handling": "none"
+  }
+}
